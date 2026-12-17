@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon"  href="images.png">
+</head>
+<body>
+  <div class="app">
+    <h1>To-Do List</h1>
+
+    <!-- Progress Dashboard -->
+    <section class="dashboard">
+      <div class="stats">
+        <div class="stat"><b id="stat-total">0</b><span>Всего</span></div>
+        <div class="stat"><b id="stat-done">0</b><span>Выполнено</span></div>
+        <div class="stat"><b id="stat-active">0</b><span>Активных</span></div>
+        <div class="stat overdue-stat"><b id="stat-overdue">0</b><span>Просрочено</span></div>
+      </div>
+      <div class="progress">
+        <div id="progress-bar"></div>
+      </div>
+      <p id="progress-text">0% выполнено</p>
+    </section>
+
+    <section class="pomodoro">
+      <h2>Timer</h2>
+      <p id="focus-title">Задача не выбрана</p>
+      <div id="timer-display">25:00</div>
+      <div class="timer-buttons">
+        <button id="timer-start">Старт</button>
+        <button id="timer-pause" class="secondary">Пауза</button>
+        <button id="timer-reset" class="secondary">Сброс</button>
+      </div>
+    </section>
+
+    <!-- Форма добавления -->
+    <form id="todo-form">
+      <input type="text" id="todo-input" placeholder="Новая задача..." required>
+
+      <div class="form-row">
+        <label>Приоритет
+          <select id="priority-input">
+            <option value="low">Низкий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </label>
+
+        <label>Дедлайн
+          <input type="date" id="deadline-input">
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>Категория
+          <span class="category-wrap">
+            <select id="category-input"></select>
+            <button type="button" id="add-category-btn" class="secondary" title="Создать категорию">+</button>
+          </span>
+        </label>
+
+        <label>Повтор
+          <select id="recurring-input">
+            <option value="none" selected>Не повторять</option>
+            <option value="daily">Каждый день</option>
+            <option value="weekly">Каждую неделю</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit" class="add-btn">Добавить задачу</button>
+    </form>
+
+    <!-- Фильтры -->
+    <div class="filters">
+      <button class="filter active" data-filter="all">Все</button>
+      <button class="filter" data-filter="active">Активные</button>
+      <button class="filter" data-filter="done">Выполненные</button>
+    </div>
+    <select id="category-filter"></select>
+
+    <p id="status"></p>
+    <ul id="todo-list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

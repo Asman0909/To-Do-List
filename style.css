@@ -1,0 +1,328 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.app {
+  background: #fff;
+  width: 100%;
+  max-width: 560px;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #4338ca;
+}
+
+button.secondary {
+  background: #6b7280;
+}
+
+button.secondary:hover {
+  background: #4b5563;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+}
+
+/* ---------- Progress Dashboard ---------- */
+.dashboard {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.stat b {
+  display: block;
+  font-size: 22px;
+}
+
+.stat span {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.overdue-stat b {
+  color: #ef4444;
+}
+
+.progress {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #22c55e;
+  transition: width 0.3s;
+}
+
+#progress-text {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ---------- Pomodoro ---------- */
+.pomodoro {
+  background: #fef2f2;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+#focus-title {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+#timer-display {
+  font-size: 44px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ---------- Форма ---------- */
+#todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#todo-input {
+  width: 100%;
+  font-size: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-row label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.form-row select,
+.form-row input[type="date"] {
+  width: 100%;
+}
+
+.category-wrap {
+  display: flex;
+  gap: 6px;
+}
+
+.category-wrap select {
+  flex: 1;
+}
+
+.category-wrap button {
+  padding: 6px 12px;
+}
+
+/* ---------- Фильтры ---------- */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.filter {
+  flex: 1;
+  background: #e5e7eb;
+  color: #333;
+}
+
+.filter:hover {
+  background: #d1d5db;
+}
+
+.filter.active {
+  background: #4f46e5;
+  color: #fff;
+}
+
+#category-filter {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+#status {
+  text-align: center;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+/* ---------- Список задач ---------- */
+#todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+  border-left: 4px solid transparent;
+}
+
+.todo-item.p-low { border-left-color: #22c55e; }
+.todo-item.p-medium { border-left-color: #f59e0b; }
+.todo-item.p-high { border-left-color: #ef4444; }
+
+.todo-item.overdue {
+  background: #fef2f2;
+}
+
+.todo-item.focused {
+  outline: 2px solid #ef4444;
+}
+
+.todo-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.todo-title {
+  word-break: break-word;
+}
+
+.todo-item.done .todo-title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.todo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.tag.deadline.overdue-tag {
+  background: #ef4444;
+  color: #fff;
+}
+
+.tag.recurring {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.priority {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.priority-low { background: #22c55e; }
+.priority-medium { background: #f59e0b; }
+.priority-high { background: #ef4444; }
+
+.icon-btn {
+  padding: 6px 9px;
+}
+
+.focus-btn {
+  background: #fee2e2;
+  color: #000;
+}
+
+.focus-btn:hover {
+  background: #fecaca;
+}
+
+.delete-btn {
+  background: #ef4444;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
